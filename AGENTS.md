@@ -1,13 +1,30 @@
-# STARLIGHT OBSCURA
+<!-- LOVABLE:BEGIN -->
+> [!IMPORTANT]
+> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
+> published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it rewrites history on Lovable's side and the
+> user will likely lose their project history.
+>
+> Commits you push to the connected branch sync back to Lovable and show up in
+> the editor, so keep the branch in a working state.
 
-Native iPhone and Android detective game (Expo, React Native, TypeScript) under `expo/`. In-game text is Hungarian.
+## What Lovable manages
 
-## Architecture rules
+Rules outside this block are the project's own. Change the pieces below in
+Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
+connected, `send_message` asks Lovable to do it; otherwise ask the user to
+use the editor.
 
-- **The engine decides, the narrator narrates.** `expo/lib/game/engine/` is pure TypeScript with no React, React Native, storage or network imports, so a web client can reuse it. Why: the design document requires a deterministic, portable engine.
-- **Case data is a structured file per case** in `expo/lib/game/cases/<case>/case.ts` (type `CaseFile`). A new case is a new file registered in `expo/lib/game/session.ts`; no engine change. Why: cases must be editable without touching logic.
-- **Screens never import a case file.** They go through `expo/lib/game/session.ts` and render only `PlayerView` (`engine/view.ts`), which carries no gate, undiscovered clue or answer. Why: this is the boundary a server enforces once a backend exists; the case file then moves server-side unchanged.
-- **Narration goes through `NarratorProvider`** (`expo/lib/game/narrator/provider.ts`). The default prints the engine's own wording; an AI narrator is a new provider passed to `GameProvider` and must be called from a server. It only receives engine-approved beats. Why: no external AI call or key in the app.
-- **Every game rule has a test** in `expo/lib/game/engine/engine.test.ts`; run `bun test` from `expo/`. Why: the rules (gates, patience, Crosscheck, accusation) are the product.
-- **No randomness in the engine.** Why: identical input must give identical outcomes.
-- The app is dark in both appearances (`userInterfaceStyle: "dark"`); extra palette roles (`accent`, `silver`, `signal`, `deep`, `petrol`) live in `expo/lib/theme.ts`. `signal` (amber) is only for the temple module's stress readings.
+- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
+  Ask Lovable to change the schema.
+- **Generated files.** Do not edit a file whose header says it is automatically
+  generated.
+- **AI gateway.** Keep model calls on Lovable's gateway, and keep
+  `LOVABLE_API_KEY` out of browser code.
+- **Connectors.** Lovable provides native connectors. `list_connectors` shows
+  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
+  connector is enabled, calls go through the connector gateway and need
+  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
+  own key and store it in Secrets.
+- **Secrets.** Lovable manages them. Do not put secret values in the repo.
+<!-- LOVABLE:END -->
