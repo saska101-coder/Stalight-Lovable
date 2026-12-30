@@ -1,6 +1,7 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import { Michroma_400Regular } from "@expo-google-fonts/michroma";
 import {
   Spectral_300Light,
   Spectral_400Regular,
@@ -68,6 +69,7 @@ export default function RootLayout() {
   const entranceReady = useEntranceReady();
   const colors = useThemeColors();
   const [fontsLoaded, fontError] = useFonts({
+    Michroma_400Regular,
     Spectral_300Light,
     Spectral_400Regular,
     Spectral_400Regular_Italic,

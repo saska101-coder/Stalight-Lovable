@@ -34,6 +34,16 @@ export const palette = {
     signal: "#d2a55c",
     deep: "#070a0c",
     petrol: "#12303a",
+    // The title screen and its menu buttons: the lit cyan edge, the panel behind it, the plate metal and the night sky.
+    glow: "#62dcf2",
+    glowSoft: "#a9e6f3",
+    glowPanel: "#0c3f50",
+    glowPanelDeep: "#08242f",
+    steel: "#26323b",
+    steelDeep: "#151d23",
+    steelLine: "#4b5b67",
+    sky: "#0d1822",
+    skyHaze: "#243746",
   },
   dark: {
     background: "#0d1114",
@@ -57,6 +67,16 @@ export const palette = {
     signal: "#d2a55c",
     deep: "#070a0c",
     petrol: "#12303a",
+    // The title screen and its menu buttons: the lit cyan edge, the panel behind it, the plate metal and the night sky.
+    glow: "#62dcf2",
+    glowSoft: "#a9e6f3",
+    glowPanel: "#0c3f50",
+    glowPanelDeep: "#08242f",
+    steel: "#26323b",
+    steelDeep: "#151d23",
+    steelLine: "#4b5b67",
+    sky: "#0d1822",
+    skyHaze: "#243746",
   },
 } as const;
 

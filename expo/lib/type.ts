@@ -11,3 +11,6 @@ export const serif = {
 } as const;
 
 export const mono = Platform.select({ ios: "Menlo", android: "monospace", default: "ui-monospace, Menlo, monospace" }) as string;
+
+// The wide display face of the title lettering only.
+export const display = "Michroma_400Regular";
