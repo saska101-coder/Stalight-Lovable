@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Untitled",
+    "name": "Starlight Obscura",
     "slug": "p146c4fcb960a497d83456590f16ae2bc",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "scheme": "p146c4fcb960a497d83456590f16ae2bc",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -28,6 +32,7 @@
     ],
     "android": {
       "package": "app.p146c4fcb960a497d83456590f16ae2bc"
-    }
+    },
+    "backgroundColor": "#0d1114"
   }
 }

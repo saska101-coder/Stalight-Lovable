@@ -1,7 +1,15 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import {
+  Spectral_300Light,
+  Spectral_400Regular,
+  Spectral_400Regular_Italic,
+  Spectral_500Medium,
+  Spectral_600SemiBold,
+} from "@expo-google-fonts/spectral";
 import Constants from "expo-constants";
+import { useFonts } from "expo-font";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
@@ -16,8 +24,9 @@ import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
+import { GameProvider } from "../lib/game/store";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -57,6 +66,14 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const colors = useThemeColors();
+  const [fontsLoaded, fontError] = useFonts({
+    Spectral_300Light,
+    Spectral_400Regular,
+    Spectral_400Regular_Italic,
+    Spectral_500Medium,
+    Spectral_600SemiBold,
+  });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -71,7 +88,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || (!fontsLoaded && !fontError)) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -84,15 +101,32 @@ export default function RootLayout() {
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
-                <StatusBar style="auto" />
-                <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
-                </ExpandHost>
+                <StatusBar style="light" />
+                <GameProvider>
+                  <ExpandHost>
+                    <Stack
+                      screenOptions={{
+                        headerShown: false,
+                        ...platformStackOptions,
+                        contentStyle: { backgroundColor: colors.background },
+                        headerTintColor: colors.accent,
+                        headerTitleStyle: { color: colors.foreground },
+                        headerShadowVisible: false,
+                        headerBackTitle: "Vissza",
+                        headerStyle: Platform.OS === "web" ? { backgroundColor: colors.background } : undefined,
+                      }}
+                    >
+                      <Stack.Screen name="index" />
+                      <Stack.Screen name="game" options={{ gestureEnabled: false }} />
+                      <Stack.Screen name="new-game" options={{ headerShown: true, title: "Új játék" }} />
+                      <Stack.Screen name="notebook" options={{ headerShown: true, title: "Jegyzetfüzet" }} />
+                      <Stack.Screen name="map" options={{ headerShown: true, title: "Az állomás" }} />
+                      <Stack.Screen name="settings" options={{ headerShown: true, title: "Beállítások" }} />
+                      <Stack.Screen name="credits" options={{ headerShown: true, title: "Stáblista" }} />
+                      <Stack.Screen name="legal" options={{ headerShown: true, title: "Jogi információk" }} />
+                    </Stack>
+                  </ExpandHost>
+                </GameProvider>
                 <ToastHost />
               </ThemeProvider>
             </LovableSimulatorGuard>
