@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- **The backend is the TanStack Start web app at the project root (`src/`) with Lovable Cloud.** It exists to serve the mobile app, not as a website; phone data and server logic go through routes under `src/routes/api/public/`, never `supabase.from()` in phone code. Why: installed phone builds keep calling what they shipped with, so the server contract must be explicit.
+- **Guest play must keep working with no network and no account.** Anything backed by Cloud is additive. Why: login is never mandatory.
