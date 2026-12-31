@@ -14,16 +14,184 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      character_assets: {
+        Row: {
+          character_id: string
+          created_at: string
+          id: string
+          is_active: boolean
+          kind: Database["public"]["Enums"]["character_asset_kind"]
+          mime_type: string
+          size_bytes: number
+          state: Database["public"]["Enums"]["character_state"]
+          storage_path: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          character_id: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          kind: Database["public"]["Enums"]["character_asset_kind"]
+          mime_type: string
+          size_bytes: number
+          state: Database["public"]["Enums"]["character_state"]
+          storage_path: string
+          updated_at?: string
+        }
+        Update: {
+          character_id?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          kind?: Database["public"]["Enums"]["character_asset_kind"]
+          mime_type?: string
+          size_bytes?: number
+          state?: Database["public"]["Enums"]["character_state"]
+          storage_path?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "character_assets_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      character_relationships: {
+        Row: {
+          created_at: string
+          from_character_id: string
+          id: string
+          kind: string
+          notes: string
+          to_character_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          from_character_id: string
+          id?: string
+          kind: string
+          notes?: string
+          to_character_id: string
+        }
+        Update: {
+          created_at?: string
+          from_character_id?: string
+          id?: string
+          kind?: string
+          notes?: string
+          to_character_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "character_relationships_from_character_id_fkey"
+            columns: ["from_character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "character_relationships_to_character_id_fkey"
+            columns: ["to_character_id"]
+            isOneToOne: false
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      characters: {
+        Row: {
+          created_at: string
+          description: string
+          game_key: string | null
+          gameplay_role: string
+          id: string
+          is_active: boolean
+          name: string
+          rank_job: string
+          sort_order: number
+          story_notes: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          game_key?: string | null
+          gameplay_role?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          rank_job?: string
+          sort_order?: number
+          story_notes?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          game_key?: string | null
+          gameplay_role?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          rank_job?: string
+          sort_order?: number
+          story_notes?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
+      character_asset_kind: "portrait" | "loop"
+      character_state:
+        | "neutral"
+        | "nervous"
+        | "angry"
+        | "afraid"
+        | "lying"
+        | "confused"
+        | "cooperative"
+        | "exhausted"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +318,19 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+      character_asset_kind: ["portrait", "loop"],
+      character_state: [
+        "neutral",
+        "nervous",
+        "angry",
+        "afraid",
+        "lying",
+        "confused",
+        "cooperative",
+        "exhausted",
+      ],
+    },
   },
 } as const

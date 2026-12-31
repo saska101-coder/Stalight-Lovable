@@ -28,7 +28,8 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-video"
     ],
     "android": {
       "package": "app.p146c4fcb960a497d83456590f16ae2bc"

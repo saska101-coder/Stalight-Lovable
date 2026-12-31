@@ -2,6 +2,9 @@ import { LinearGradient } from "expo-linear-gradient";
 import { StyleSheet, Text, View } from "react-native";
 import Svg, { Circle, G, Line, Rect } from "react-native-svg";
 
+import { CharacterMedia } from "@/components/game/CharacterMedia";
+import { useCast } from "@/lib/game/cast";
+import { pickAsset } from "@/lib/game/characters/states";
 import type { PlayerView } from "@/lib/game/engine/view";
 import { hairline, radius, useThemeColors } from "@/lib/theme";
 import { serif } from "@/lib/type";
@@ -134,6 +137,7 @@ export function Pips({ value, max, label }: { value: number; max: number; label:
 
 export function Scene({ view }: { view: PlayerView }) {
   const c = useThemeColors();
+  const { assetsFor } = useCast();
   const talk = view.interrogation;
   const alarmed = talk && ["tense", "shaken", "irritated"].includes(talk.expression);
   return (
@@ -160,11 +164,18 @@ export function Scene({ view }: { view: PlayerView }) {
               backgroundColor: c.card,
               alignItems: "center",
               justifyContent: "center",
+              overflow: "hidden",
             }}
           >
-            <Text style={{ fontFamily: serif.light, fontSize: 30, lineHeight: 38, color: c.foreground, letterSpacing: 1 }}>
-              {talk.npc.initials}
-            </Text>
+            {/* The uploaded portrait or loop for the character's current state; initials until one exists. */}
+            <CharacterMedia
+              shown={pickAsset(assetsFor(talk.npc.id), talk.state)}
+              placeholder={
+                <Text style={{ fontFamily: serif.light, fontSize: 30, lineHeight: 38, color: c.foreground, letterSpacing: 1 }}>
+                  {talk.npc.initials}
+                </Text>
+              }
+            />
           </View>
           <View style={{ flex: 1, gap: 4 }}>
             <Text numberOfLines={1} style={{ fontFamily: serif.medium, fontSize: 22, lineHeight: 28, color: c.foreground }}>

@@ -3,6 +3,7 @@
 import type {
   Beat,
   CaseFile,
+  CharacterState,
   ClaimRule,
   Cond,
   Effects,
@@ -181,14 +182,22 @@ function spendPatience(state: GameState, npc: Npc, cost: number, beats: Beat[]) 
   if (s.patience === 0 && state.interrogation) {
     beats.push({ kind: "speech", speaker: npc.id, speakerName: npc.name, text: npc.outOfPatienceLine, expression: "closed" });
     state.interrogation.expression = "closed";
+    state.interrogation.characterState = undefined;
     if (state.interrogation.oneMoreUsed) state.interrogation = null;
     else state.interrogation.closing = true;
   }
 }
 
-function speak(state: GameState, npc: Npc, text: string, beats: Beat[], expression?: Expression) {
-  if (state.interrogation && expression) state.interrogation.expression = expression;
+function speak(state: GameState, npc: Npc, text: string, beats: Beat[], expression?: Expression, characterState?: CharacterState) {
+  setShown(state, expression, characterState);
   beats.push({ kind: "speech", speaker: npc.id, speakerName: npc.name, text, expression: expression ?? state.interrogation?.expression });
+}
+
+/** A line that sets an expression or names a state replaces how the character is shown; any other line leaves it. */
+function setShown(state: GameState, expression?: Expression, characterState?: CharacterState) {
+  if (!state.interrogation || (!expression && !characterState)) return;
+  if (expression) state.interrogation.expression = expression;
+  state.interrogation.characterState = characterState;
 }
 
 function pickResponse(state: GameState, responses: Response[]): { index: number; response: Response } {
@@ -205,7 +214,7 @@ function answerTopic(file: CaseFile, state: GameState, npc: Npc, topic: Topic, b
     return { repeated: true };
   }
   s.asked[topic.id] = index;
-  speak(state, npc, response.text, beats, response.expression);
+  speak(state, npc, response.text, beats, response.expression, response.characterState);
   if (topic.stress && !s.stressed.includes(topic.id)) {
     s.stressed.push(topic.id);
     state.stress.push({ npc: npc.id, topic: topic.id, text: topic.stress, minute: state.minute });
@@ -234,7 +243,7 @@ function showEvidence(file: CaseFile, state: GameState, npc: Npc, ids: string[],
       continue;
     }
     const { response } = pickResponse(state, reactions);
-    speak(state, npc, response.text, beats, response.expression);
+    speak(state, npc, response.text, beats, response.expression, response.characterState);
     applyEffects(file, state, response, beats, npc.id);
   }
   return stale;
@@ -389,7 +398,7 @@ export function step(file: CaseFile, prev: GameState, intent: Intent): StepResul
       if (e && evalCond(state, e.when) && !state.flags.includes(e.flag)) {
         state.flags.push(e.flag);
         beats.push({ kind: "narration", text: e.text });
-        if (e.expression && state.interrogation) state.interrogation.expression = e.expression;
+        setShown(state, e.expression, e.characterState);
         applyEffects(file, state, e, beats, talking.id);
       } else {
         speak(state, talking, talking.empathyDefault, beats);
@@ -432,7 +441,7 @@ export function step(file: CaseFile, prev: GameState, intent: Intent): StepResul
           const flag = `shown.${talking.id}.${id}`;
           if (!state.flags.includes(flag)) state.flags.push(flag);
         }
-        state.interrogation.expression = topic.oneMore.expression ?? "shaken";
+        setShown(state, topic.oneMore.expression ?? "shaken", topic.oneMore.characterState);
         beats.push({
           kind: "speech",
           speaker: talking.id,

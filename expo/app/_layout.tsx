@@ -18,6 +18,7 @@ import { useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
@@ -25,6 +26,8 @@ import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
+import { AccountProvider } from "../lib/account";
+import { CastProvider } from "../lib/game/cast";
 import { GameProvider } from "../lib/game/store";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
@@ -104,7 +107,10 @@ export default function RootLayout() {
                 <ReduceMotionSync />
                 <OSBridge />
                 <StatusBar style="light" />
+                <AccountProvider>
+                <CastProvider>
                 <GameProvider>
+                  <LovableApiGate>
                   <ExpandHost>
                     <Stack
                       screenOptions={{
@@ -126,9 +132,15 @@ export default function RootLayout() {
                       <Stack.Screen name="settings" options={{ headerShown: true, title: "Beállítások" }} />
                       <Stack.Screen name="credits" options={{ headerShown: true, title: "Stáblista" }} />
                       <Stack.Screen name="legal" options={{ headerShown: true, title: "Jogi információk" }} />
+                      <Stack.Screen name="account" options={{ headerShown: true, title: "Fiók" }} />
+                      <Stack.Screen name="studio/index" options={{ headerShown: true, title: "Character Studio" }} />
+                      <Stack.Screen name="studio/[id]" options={{ headerShown: true, title: "Karakter" }} />
                     </Stack>
                   </ExpandHost>
+                  </LovableApiGate>
                 </GameProvider>
+                </CastProvider>
+                </AccountProvider>
                 <ToastHost />
               </ThemeProvider>
             </LovableSimulatorGuard>

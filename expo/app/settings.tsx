@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -5,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PrimaryButton, SectionTitle } from "@/components/game/parts";
 import { Stepper } from "@/components/native";
 import { useToast } from "@/components/ui/Toast";
+import { useAccount } from "@/lib/account";
 import { useGame } from "@/lib/game/store";
 import { readable } from "@/lib/layout";
 import { hairline, useThemeColors } from "@/lib/theme";
@@ -14,6 +16,8 @@ export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const { settings, setSettings, summary, deleteSave } = useGame();
   const toast = useToast();
+  const router = useRouter();
+  const account = useAccount();
   const [confirm, setConfirm] = useState(false);
   const rule = <View style={{ height: hairline, backgroundColor: c.border }} />;
   const row = (label: string, value: string, detail?: string) => (
@@ -48,7 +52,17 @@ export default function SettingsScreen() {
 
       <View>
         <SectionTitle>Fiók és mentés</SectionTitle>
-        {row("Játékmód", "Vendég", "A nyomozás ezen a készüléken mentődik, minden lépés után. Fiók és bejelentkezés ebben a prototípusban még nincs.")}
+        {row(
+          "Játékmód",
+          account.userId ? "Bejelentkezve" : "Vendég",
+          account.userId
+            ? `${account.email ?? ""} · A nyomozás ezen a készüléken mentődik, minden lépés után.`
+            : "A nyomozás ezen a készüléken mentődik, minden lépés után. Bejelentkezni nem kell: fiók csak a szerkesztői felülethez szükséges.",
+        )}
+        <View style={{ gap: 12, marginBottom: 12 }}>
+          <PrimaryButton tone="plain" label={account.userId ? "Fiók" : "Bejelentkezés"} onPress={() => router.push("/account")} />
+          {account.isAdmin ? <PrimaryButton tone="plain" label="Character Studio" onPress={() => router.push("/studio")} /> : null}
+        </View>
         {rule}
         {row(
           "Mentett játék",

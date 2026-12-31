@@ -11,6 +11,12 @@ export type Cond =
 
 export type Expression = "neutral" | "guarded" | "tense" | "shaken" | "irritated" | "relieved" | "closed";
 
+/**
+ * How a character is shown. The engine derives it from the expression a line sets; a case line may name it
+ * outright with `characterState`. "lying" and "confused" exist only that way: a stress signal never implies them.
+ */
+export type CharacterState = "neutral" | "nervous" | "angry" | "afraid" | "lying" | "confused" | "cooperative" | "exhausted";
+
 export type Effects = {
   setFlags?: string[];
   notes?: string[];
@@ -22,6 +28,8 @@ export type Response = Effects & {
   when?: Cond;
   text: string;
   expression?: Expression;
+  /** Names the shown state outright, for what the case has established (e.g. a lie the evidence has exposed). */
+  characterState?: CharacterState;
 };
 
 export type Topic = {
@@ -35,7 +43,7 @@ export type Topic = {
   /** First response whose condition holds is used; the last one has no condition. */
   responses: Response[];
   /** The stronger reaction "One More Question" draws out with the right evidence on a stressed topic. */
-  oneMore?: Effects & { evidenceAny: string[]; text: string; expression?: Expression };
+  oneMore?: Effects & { evidenceAny: string[]; text: string; expression?: Expression; characterState?: CharacterState };
 };
 
 export type Schedule = { from: number; to: number; location: string };
@@ -57,7 +65,7 @@ export type Npc = {
   outOfPatienceLine: string;
   refusesLine: string;
   lawyerLine: string;
-  empathy?: Effects & { when?: Cond; flag: string; label: string; text: string; expression?: Expression };
+  empathy?: Effects & { when?: Cond; flag: string; label: string; text: string; expression?: Expression; characterState?: CharacterState };
   empathyDefault: string;
   topics: Topic[];
   present: Record<string, Response[]>;
@@ -158,7 +166,14 @@ export type NpcState = {
   oneMoreDay: number | null;
 };
 
-export type Interrogation = { npc: string; oneMoreUsed: boolean; closing: boolean; expression: Expression };
+export type Interrogation = {
+  npc: string;
+  oneMoreUsed: boolean;
+  closing: boolean;
+  expression: Expression;
+  /** Set only by a case line that names a state; cleared by the next line that changes the expression. */
+  characterState?: CharacterState;
+};
 
 export type StressSignal = { npc: string; topic: string; text: string; minute: number };
 

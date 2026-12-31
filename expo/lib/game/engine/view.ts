@@ -10,7 +10,8 @@ import {
   minuteOfDay,
   npcsHere,
 } from "./engine";
-import type { CaseFile, Expression, GameState } from "./types";
+import { characterStateOf } from "../characters/states";
+import type { CaseFile, CharacterState, Expression, GameState } from "./types";
 
 export type EvidenceView = { id: string; title: string; kind: string; description: string; isDeduction: boolean; sources?: string[] };
 export type OptionView = { id: string; label: string };
@@ -36,6 +37,8 @@ export type PlayerView = {
     patienceMax: number;
     trust: number;
     expression: Expression;
+    /** Which portrait or loop the screen shows. Derived from the engine's state, never from a stress signal. */
+    state: CharacterState;
     topics: { id: string; label: string; asked: boolean; stressed: boolean }[];
     canOneMore: boolean;
     closing: boolean;
@@ -96,6 +99,7 @@ export function toPlayerView(file: CaseFile, state: GameState): PlayerView {
             patienceMax: talking.patience,
             trust: state.npcs[talking.id].trust,
             expression: state.interrogation.expression,
+            state: characterStateOf(state.interrogation.expression, state.interrogation.characterState),
             topics: availableTopics(file, state, talking.id).map((t) => ({
               id: t.id,
               label: t.label,

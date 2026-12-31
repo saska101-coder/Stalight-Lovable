@@ -10,33 +10,182 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicCharacterAssetUploadsRouteImport } from './routes/api/public/character-asset-uploads'
+import { Route as ApiPublicCharacterAssetsRouteImport } from './routes/api/public/character-assets'
+import { Route as ApiPublicCharacterOrderRouteImport } from './routes/api/public/character-order'
+import { Route as ApiPublicCharacterRelationshipsRouteImport } from './routes/api/public/character-relationships'
+import { Route as ApiPublicCharactersRouteImport } from './routes/api/public/characters'
+import { Route as ApiPublicGameCastRouteImport } from './routes/api/public/game-cast'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicCharacterAssetsIdRouteImport } from './routes/api/public/character-assets.$id'
+import { Route as ApiPublicCharacterRelationshipsIdRouteImport } from './routes/api/public/character-relationships.$id'
+import { Route as ApiPublicCharactersIdRouteImport } from './routes/api/public/characters.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCharacterAssetUploadsRoute =
+  ApiPublicCharacterAssetUploadsRouteImport.update({
+    id: '/api/public/character-asset-uploads',
+    path: '/api/public/character-asset-uploads',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCharacterAssetsRoute =
+  ApiPublicCharacterAssetsRouteImport.update({
+    id: '/api/public/character-assets',
+    path: '/api/public/character-assets',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCharacterOrderRoute = ApiPublicCharacterOrderRouteImport.update({
+  id: '/api/public/character-order',
+  path: '/api/public/character-order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCharacterRelationshipsRoute =
+  ApiPublicCharacterRelationshipsRouteImport.update({
+    id: '/api/public/character-relationships',
+    path: '/api/public/character-relationships',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCharactersRoute = ApiPublicCharactersRouteImport.update({
+  id: '/api/public/characters',
+  path: '/api/public/characters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicGameCastRoute = ApiPublicGameCastRouteImport.update({
+  id: '/api/public/game-cast',
+  path: '/api/public/game-cast',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCharacterAssetsIdRoute =
+  ApiPublicCharacterAssetsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiPublicCharacterAssetsRoute,
+  } as any)
+const ApiPublicCharacterRelationshipsIdRoute =
+  ApiPublicCharacterRelationshipsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiPublicCharacterRelationshipsRoute,
+  } as any)
+const ApiPublicCharactersIdRoute = ApiPublicCharactersIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicCharactersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/character-asset-uploads': typeof ApiPublicCharacterAssetUploadsRoute
+  '/api/public/character-assets': typeof ApiPublicCharacterAssetsRouteWithChildren
+  '/api/public/character-order': typeof ApiPublicCharacterOrderRoute
+  '/api/public/character-relationships': typeof ApiPublicCharacterRelationshipsRouteWithChildren
+  '/api/public/characters': typeof ApiPublicCharactersRouteWithChildren
+  '/api/public/game-cast': typeof ApiPublicGameCastRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/character-assets/$id': typeof ApiPublicCharacterAssetsIdRoute
+  '/api/public/character-relationships/$id': typeof ApiPublicCharacterRelationshipsIdRoute
+  '/api/public/characters/$id': typeof ApiPublicCharactersIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/character-asset-uploads': typeof ApiPublicCharacterAssetUploadsRoute
+  '/api/public/character-assets': typeof ApiPublicCharacterAssetsRouteWithChildren
+  '/api/public/character-order': typeof ApiPublicCharacterOrderRoute
+  '/api/public/character-relationships': typeof ApiPublicCharacterRelationshipsRouteWithChildren
+  '/api/public/characters': typeof ApiPublicCharactersRouteWithChildren
+  '/api/public/game-cast': typeof ApiPublicGameCastRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/character-assets/$id': typeof ApiPublicCharacterAssetsIdRoute
+  '/api/public/character-relationships/$id': typeof ApiPublicCharacterRelationshipsIdRoute
+  '/api/public/characters/$id': typeof ApiPublicCharactersIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/character-asset-uploads': typeof ApiPublicCharacterAssetUploadsRoute
+  '/api/public/character-assets': typeof ApiPublicCharacterAssetsRouteWithChildren
+  '/api/public/character-order': typeof ApiPublicCharacterOrderRoute
+  '/api/public/character-relationships': typeof ApiPublicCharacterRelationshipsRouteWithChildren
+  '/api/public/characters': typeof ApiPublicCharactersRouteWithChildren
+  '/api/public/game-cast': typeof ApiPublicGameCastRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/character-assets/$id': typeof ApiPublicCharacterAssetsIdRoute
+  '/api/public/character-relationships/$id': typeof ApiPublicCharacterRelationshipsIdRoute
+  '/api/public/characters/$id': typeof ApiPublicCharactersIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/public/character-asset-uploads'
+    | '/api/public/character-assets'
+    | '/api/public/character-order'
+    | '/api/public/character-relationships'
+    | '/api/public/characters'
+    | '/api/public/game-cast'
+    | '/api/public/me'
+    | '/api/public/version'
+    | '/api/public/character-assets/$id'
+    | '/api/public/character-relationships/$id'
+    | '/api/public/characters/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/public/character-asset-uploads'
+    | '/api/public/character-assets'
+    | '/api/public/character-order'
+    | '/api/public/character-relationships'
+    | '/api/public/characters'
+    | '/api/public/game-cast'
+    | '/api/public/me'
+    | '/api/public/version'
+    | '/api/public/character-assets/$id'
+    | '/api/public/character-relationships/$id'
+    | '/api/public/characters/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/character-asset-uploads'
+    | '/api/public/character-assets'
+    | '/api/public/character-order'
+    | '/api/public/character-relationships'
+    | '/api/public/characters'
+    | '/api/public/game-cast'
+    | '/api/public/me'
+    | '/api/public/version'
+    | '/api/public/character-assets/$id'
+    | '/api/public/character-relationships/$id'
+    | '/api/public/characters/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicCharacterAssetUploadsRoute: typeof ApiPublicCharacterAssetUploadsRoute
+  ApiPublicCharacterAssetsRoute: typeof ApiPublicCharacterAssetsRouteWithChildren
+  ApiPublicCharacterOrderRoute: typeof ApiPublicCharacterOrderRoute
+  ApiPublicCharacterRelationshipsRoute: typeof ApiPublicCharacterRelationshipsRouteWithChildren
+  ApiPublicCharactersRoute: typeof ApiPublicCharactersRouteWithChildren
+  ApiPublicGameCastRoute: typeof ApiPublicGameCastRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +197,137 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/character-asset-uploads': {
+      id: '/api/public/character-asset-uploads'
+      path: '/api/public/character-asset-uploads'
+      fullPath: '/api/public/character-asset-uploads'
+      preLoaderRoute: typeof ApiPublicCharacterAssetUploadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/character-assets': {
+      id: '/api/public/character-assets'
+      path: '/api/public/character-assets'
+      fullPath: '/api/public/character-assets'
+      preLoaderRoute: typeof ApiPublicCharacterAssetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/character-order': {
+      id: '/api/public/character-order'
+      path: '/api/public/character-order'
+      fullPath: '/api/public/character-order'
+      preLoaderRoute: typeof ApiPublicCharacterOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/character-relationships': {
+      id: '/api/public/character-relationships'
+      path: '/api/public/character-relationships'
+      fullPath: '/api/public/character-relationships'
+      preLoaderRoute: typeof ApiPublicCharacterRelationshipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/characters': {
+      id: '/api/public/characters'
+      path: '/api/public/characters'
+      fullPath: '/api/public/characters'
+      preLoaderRoute: typeof ApiPublicCharactersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/game-cast': {
+      id: '/api/public/game-cast'
+      path: '/api/public/game-cast'
+      fullPath: '/api/public/game-cast'
+      preLoaderRoute: typeof ApiPublicGameCastRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/character-assets/$id': {
+      id: '/api/public/character-assets/$id'
+      path: '/$id'
+      fullPath: '/api/public/character-assets/$id'
+      preLoaderRoute: typeof ApiPublicCharacterAssetsIdRouteImport
+      parentRoute: typeof ApiPublicCharacterAssetsRoute
+    }
+    '/api/public/character-relationships/$id': {
+      id: '/api/public/character-relationships/$id'
+      path: '/$id'
+      fullPath: '/api/public/character-relationships/$id'
+      preLoaderRoute: typeof ApiPublicCharacterRelationshipsIdRouteImport
+      parentRoute: typeof ApiPublicCharacterRelationshipsRoute
+    }
+    '/api/public/characters/$id': {
+      id: '/api/public/characters/$id'
+      path: '/$id'
+      fullPath: '/api/public/characters/$id'
+      preLoaderRoute: typeof ApiPublicCharactersIdRouteImport
+      parentRoute: typeof ApiPublicCharactersRoute
+    }
   }
 }
 
+interface ApiPublicCharacterAssetsRouteChildren {
+  ApiPublicCharacterAssetsIdRoute: typeof ApiPublicCharacterAssetsIdRoute
+}
+
+const ApiPublicCharacterAssetsRouteChildren: ApiPublicCharacterAssetsRouteChildren =
+  {
+    ApiPublicCharacterAssetsIdRoute: ApiPublicCharacterAssetsIdRoute,
+  }
+
+const ApiPublicCharacterAssetsRouteWithChildren =
+  ApiPublicCharacterAssetsRoute._addFileChildren(
+    ApiPublicCharacterAssetsRouteChildren,
+  )
+
+interface ApiPublicCharacterRelationshipsRouteChildren {
+  ApiPublicCharacterRelationshipsIdRoute: typeof ApiPublicCharacterRelationshipsIdRoute
+}
+
+const ApiPublicCharacterRelationshipsRouteChildren: ApiPublicCharacterRelationshipsRouteChildren =
+  {
+    ApiPublicCharacterRelationshipsIdRoute:
+      ApiPublicCharacterRelationshipsIdRoute,
+  }
+
+const ApiPublicCharacterRelationshipsRouteWithChildren =
+  ApiPublicCharacterRelationshipsRoute._addFileChildren(
+    ApiPublicCharacterRelationshipsRouteChildren,
+  )
+
+interface ApiPublicCharactersRouteChildren {
+  ApiPublicCharactersIdRoute: typeof ApiPublicCharactersIdRoute
+}
+
+const ApiPublicCharactersRouteChildren: ApiPublicCharactersRouteChildren = {
+  ApiPublicCharactersIdRoute: ApiPublicCharactersIdRoute,
+}
+
+const ApiPublicCharactersRouteWithChildren =
+  ApiPublicCharactersRoute._addFileChildren(ApiPublicCharactersRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicCharacterAssetUploadsRoute: ApiPublicCharacterAssetUploadsRoute,
+  ApiPublicCharacterAssetsRoute: ApiPublicCharacterAssetsRouteWithChildren,
+  ApiPublicCharacterOrderRoute: ApiPublicCharacterOrderRoute,
+  ApiPublicCharacterRelationshipsRoute:
+    ApiPublicCharacterRelationshipsRouteWithChildren,
+  ApiPublicCharactersRoute: ApiPublicCharactersRouteWithChildren,
+  ApiPublicGameCastRoute: ApiPublicGameCastRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
