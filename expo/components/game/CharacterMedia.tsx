@@ -1,6 +1,6 @@
 import { requireOptionalNativeModule, useEventListener } from "expo";
 import { Image } from "expo-image";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 
 import type { ShownAsset } from "@/lib/game/characters/states";
@@ -21,7 +21,12 @@ function Loop({ url, onError }: { url: string; onError: () => void }) {
   });
   useEventListener(player, "statusChange", ({ status }) => {
     if (status === "error") onError();
+    // A play() issued before the view exists is dropped in some players, so it is repeated once the file is ready.
+    if (status === "readyToPlay" && !player.playing) player.play();
   });
+  useEffect(() => {
+    player.play();
+  }, [player]);
   return (
     <v.VideoView
       player={player}

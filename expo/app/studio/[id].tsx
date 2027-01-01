@@ -29,7 +29,8 @@ import { serif } from "@/lib/type";
 
 const ROLE_IDEAS = ["Gyanúsított", "Tanú", "Áldozat", "Megbízó", "Informátor"];
 const RELATION_IDEAS = ["Kolléga", "Felettes", "Beosztott", "Rokon", "Barát", "Ellenfél", "Üzlettárs"];
-const megabytes = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
+const megabytes = (bytes: number) =>
+  bytes < 100 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
 
 function Field({
   label,
